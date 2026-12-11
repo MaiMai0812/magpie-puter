@@ -1,0 +1,11 @@
+# local build / machine-specific artifacts
+*.tgz
+node_modules/
+.DS_Store
+
+# one-off install and host-specific probes (not part of the package)
+install-puter.mjs
+probe-registry.mjs
+fix-puter-spec.mjs
+verify-puter.mjs
+test-local.mjs

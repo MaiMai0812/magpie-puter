@@ -1,0 +1,28 @@
+{
+  "name": "magpie-puter",
+  "version": "0.1.0",
+  "description": "Puter (puter.com) as a magpie / OpenCode provider: the account's Puter auth token drives Puter's ai-chat driver, the public model catalog and the credit balance.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "opencode",
+    "puter",
+    "provider",
+    "ai-chat"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "maxConcurrency": 4,
+    "icon": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjMzQzRDQ3Ii8+PHBhdGggZD0iTTkuNSA5LjVoMTN2MTNoLTEzeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNCIvPjxwYXRoIGQ9Ik0xMyAxMy41aDZ2Nmg2eiIgZmlsbD0iI0ZGRkZGRiIvPjwvc3ZnPg=="
+  }
+}
