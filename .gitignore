@@ -7,5 +7,6 @@ node_modules/
 install-puter.mjs
 probe-registry.mjs
 fix-puter-spec.mjs
+switch-to-github.mjs
 verify-puter.mjs
 test-local.mjs
