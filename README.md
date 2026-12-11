@@ -25,41 +25,38 @@ Accept: application/x-ndjson
 
 ## 安装
 
-**不要**用 `magpie plugin add "D:\...\magpie-puter"`：它会把中文路径按 GBK 解码，写出非法 JSON。更关键的是，`plugins.json` 里的裸包名 `magpie-puter` 会被 Magpie 当成 npm 包去 `bun add`，而 npm/npmmirror 上没有这个包，于是：
+从 GitHub 安装并打开自动更新：
+
+```powershell
+magpie plugin add github:MaiMai0812/magpie-puter
+magpie plugin autoupdate magpie-puter on
+```
+
+Magpie 会把 `plugins.json` 的 spec 写成 `github:MaiMai0812/magpie-puter`，用 `bun add github:...` 从仓库安装；之后 `magpie plugin update` 或定时检查会拉取默认分支的新提交。仓库必须是公开的，或本机 git 凭据对它有权限。
+
+装完 Providers 里会出现 **Puter**，插件装进：
+
+```
+C:\Users\superv\.config\magpie\plugins\node_modules\magpie-puter
+```
+
+### 本地开发安装（不走 GitHub）
+
+开发目录不在 GitHub 上时，用本地 tarball：
+
+```powershell
+cd "D:\IT\DSH工作区\反代\Fix\magpie-puter"
+npm pack
+node "D:\IT\DSH工作区\反代\Fix\magpie-puter\install-puter.mjs"
+```
+
+注意**不要**用 `magpie plugin add "D:\...\magpie-puter"`：中文路径会被按 GBK 解码；而且 `plugins.json` 里的裸包名 `magpie-puter` 会被 Magpie 当成 npm 包去 `bun add`，npm/npmmirror 上没有这个包，会报：
 
 ```
 bun add magpie-puter: exit status 1: GET https://registry.npmmirror.com/magpie-puter - 404
 ```
 
-本地插件必须按「本地 tarball + 包名 spec + 关自动更新」安装：
-
-```powershell
-# 1. 在插件目录打 tarball（已打过就跳过）
-cd "D:\IT\DSH工作区\反代\Fix\magpie-puter"
-npm pack
-
-# 2. 复制 tarball 到 Magpie 的 plugins/dist，并跑注册脚本
-#    脚本会写 node_modules、plugins.json、plugins/package.json、auth、logins
-node "D:\IT\DSH工作区\反代\Fix\magpie-puter\install-puter.mjs"
-
-# 3. 重启 Magpie
-```
-
-`install-puter.mjs` 做五件事：
-
-1. 把 `magpie-puter-0.1.0.tgz` 复制到 `plugins\dist\`；
-2. 把插件本体放进 `plugins\node_modules\magpie-puter`；
-3. `plugins.json` 写 `{"spec":"magpie-puter","autoUpdate":"off"}`——spec 是包名（宿主靠它找入口），`autoUpdate:off` 让它不再去 registry 查更新；
-4. `plugins/package.json` 写依赖 `"magpie-puter": "file:./dist/magpie-puter-0.1.0.tgz"`——bun 只从本地 tarball 装；
-5. 写 `plugin-auth.json` 的 `puter` 条目与 `logins.json` 的 `plugin:puter`。
-
-它不会覆盖已有账号；重复运行是幂等的。
-
-装完在 Magpie 的 Providers 里会出现 **Puter**。插件装进：
-
-```
-C:\Users\superv\.config\magpie\plugins\node_modules\magpie-puter
-```
+`install-puter.mjs` 写本地 tarball 依赖与 `autoUpdate:"off"`，避免这个查询。
 
 ## 登录
 
